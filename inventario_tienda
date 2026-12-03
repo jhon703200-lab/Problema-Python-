@@ -1,0 +1,54 @@
+# nombre: jhon edison gonzalez ballen 
+# grupo:213022_434
+# programa: ingenieria de sistemas 
+# centro: sogamoso
+
+# sistema de control de inventario
+
+# matriz de inventario
+# codigo, nombre, stock_actual, stock_minimo
+
+inventario = (
+    (101, "arroz", 15, 30),
+    (102, "frijoles", 10, 20),
+    (103, "lentejas", 25, 25),
+    (104, "azucar", 5, 15),
+    (105, "sal", 40, 30),
+    (106, "aceite", 8, 20),
+)
+
+# funcion para calcular la cantidad que se debe pedir 
+
+def calcular_reabastecimiento(stok_actual, stok_minimo):
+    if stok_actual < stok_minimo:
+        return stok_minimo - stok_actual
+    else:
+        return 0    
+
+# lista para almacenar los articulos que necesitan pedido
+pedidos = []
+
+# recorrer la matriz de inventario
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stok_actual = articulo[2]
+    stok_minimo = articulo[3]
+
+    cantidad = calcular_reabastecimiento(stok_actual, stok_minimo)
+    if cantidad > 0:
+        pedidos.append((codigo, nombre, cantidad))
+
+# mostrar resultados
+print("REPORTE DE REABASTECIMIENTO")
+print("===================================")
+
+if len(pedidos) > 0:
+    for pedido in pedidos:              
+        print(f"Codigo: {pedido[0]}, Nombre: {pedido[1]}, Cantidad a pedir: {pedido[2]}")
+
+else:
+    print("No hay articulos que necesiten reabastecimiento.")   
+
+print("===================================")
+print("Fin del reporte de reabastecimiento")
